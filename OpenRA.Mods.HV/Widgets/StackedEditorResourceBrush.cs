@@ -1,6 +1,6 @@
 #region Copyright & License Information
 /*
- * Copyright 2019-2024 The OpenHV Developers (see CREDITS)
+ * Copyright 2019-2025 The OpenHV Developers (see CREDITS)
  * This file is part of OpenHV, which is free software. It is made
  * available to you under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of
@@ -30,7 +30,7 @@ namespace OpenRA.Mods.Common.Widgets
 		bool resourceAdded;
 
 		CPos cell;
-		readonly List<IRenderable> preview = new();
+		readonly List<IRenderable> preview = [];
 		readonly IResourceRenderer[] resourceRenderers;
 
 		public StackedEditorResourceBrush(EditorViewportControllerWidget editorWidget, string resourceType, WorldRenderer wr)
@@ -132,7 +132,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 		readonly IResourceLayer resourceLayer;
 		readonly string resourceType;
-		readonly List<CellResource> cellResources = new();
+		readonly List<CellResource> cellResources = [];
 
 		public AddResourcesEditorAction(string resourceType, IResourceLayer resourceLayer)
 		{
@@ -148,7 +148,7 @@ namespace OpenRA.Mods.Common.Widgets
 		{
 			foreach (var resourceCell in cellResources)
 			{
-				var density = resourceLayer.GetResource(resourceCell.Cell).Density + 1;
+				var density = (byte)(resourceLayer.GetResource(resourceCell.Cell).Density + 1);
 				resourceLayer.ClearResources(resourceCell.Cell);
 				resourceLayer.AddResource(resourceCell.NewResourceType, resourceCell.Cell, density);
 			}
@@ -166,7 +166,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 		public void Add(CellResource resourceCell)
 		{
-			var density = resourceLayer.GetResource(resourceCell.Cell).Density + 1;
+			var density = (byte)(resourceLayer.GetResource(resourceCell.Cell).Density + 1);
 			resourceLayer.ClearResources(resourceCell.Cell);
 			resourceLayer.AddResource(resourceCell.NewResourceType, resourceCell.Cell, density);
 			cellResources.Add(resourceCell);

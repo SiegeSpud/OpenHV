@@ -1,28 +1,34 @@
 CurrentWave = 1
 Breaches = 10
 
-Machine = { "rifleman", "rifleman", "rifleman" }
+Rifle = { "rifleman", "rifleman", "rifleman" }
 Rocket = { "rocketeer", "rocketeer" }
 Tank = { "mbt" }
 
 Waves =
 {
-	{ delay = DateTime.Seconds(20), units = { Machine, Machine, Machine, Machine } },
-	{ delay = DateTime.Seconds(20), units = { Rocket, Rocket, Rocket, Machine, Machine, Machine, Machine, Machine } },
-	{ delay = DateTime.Seconds(22), units = { Rocket, Rocket, Rocket, Rocket, Machine, Machine,Machine,Machine,Machine, Machine, Machine, Machine } },
-	{ delay = DateTime.Seconds(24), units = { Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Machine, Machine,Machine,Machine,Machine, Machine, Machine, Machine } },
-	{ delay = DateTime.Seconds(26), units = { Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Machine, Machine, Machine, Machine,Machine,Machine,Machine, Machine, Machine, Machine , Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket,Rocket,Rocket,Rocket, Rocket, Rocket, Rocket } },
-	{ delay = DateTime.Seconds(26), units = { Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Machine, Machine, Machine, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Machine,Machine,Tank, Machine,Machine, Machine, Machine, Machine , Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket,Rocket,Rocket,Rocket, Rocket, Rocket, Rocket, Tank } },
-	{ delay = DateTime.Seconds(28), units = { Tank, Tank, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Machine, Machine, Machine, Machine,Machine,Machine,Machine, Machine, Machine, Machine , Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket,Rocket,Rocket,Rocket, Rocket, Rocket, Rocket } },
-	{ delay = DateTime.Seconds(32), units = { Tank, Tank, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Machine, Machine, Machine, Machine,Machine,Machine,Machine, Machine, Machine, Machine , Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket,Rocket,Rocket,Rocket, Rocket, Rocket, Rocket , Tank, Tank, Tank, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Machine, Machine, Machine, Machine,Machine,Machine,Machine, Machine, Machine, Machine , Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket,Rocket,Rocket,Rocket, Rocket, Rocket, Rocket } },
+	{ delay = DateTime.Seconds(20), units = { Rifle, Rifle, Rifle, Rifle } },
+	{ delay = DateTime.Seconds(20), units = { Rocket, Rocket, Rocket, Rifle, Rifle, Rifle, Rifle, Rifle } },
+	{ delay = DateTime.Seconds(22), units = { Rocket, Rocket, Rocket, Rocket, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle } },
+	{ delay = DateTime.Seconds(24), units = { Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle } },
+	{ delay = DateTime.Seconds(26), units = { Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket } },
+	{ delay = DateTime.Seconds(26), units = { Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Rifle, Rifle, Rifle, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rifle, Rifle, Tank, Rifle, Rifle, Rifle, Rifle, Rifle , Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Tank } },
+	{ delay = DateTime.Seconds(28), units = { Tank, Tank, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket } },
+	{ delay = DateTime.Seconds(32), units = { Tank, Tank, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Tank, Tank, Tank, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle , Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket } },
 	{ delay = DateTime.Seconds(32), units = { Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank } },
-	{ delay = DateTime.Seconds(32), units = { Tank, Tank, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Machine, Machine, Machine, Machine,Machine,Machine,Machine, Machine, Machine, Machine , Rocket, Rocket, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket,Rocket,Tank, Tank, Rocket,Rocket, Rocket, Tank, Tank,Rocket, Rocket , Tank, Tank, Tank, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Machine, Tank, Tank,Machine, Machine, Machine,Machine,Machine,Machine, Machine, Machine, Machine , Tank, Tank,Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket,Rocket,Rocket,Tank, Tank,Rocket, Rocket, Rocket, Rocket, Tank, Tank, Tank, Tank } },
-	{ delay = DateTime.Seconds(32), units = { Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank , Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank , Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank , Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank } },
+	{ delay = DateTime.Seconds(32), units = { Tank, Tank, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rocket, Rocket, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket,Tank, Tank, Rocket, Rocket, Rocket, Tank, Tank,Rocket, Rocket , Tank, Tank, Tank, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Rifle, Tank, Tank,Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Rifle, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Rocket, Tank, Tank, Rocket, Rocket, Rocket, Rocket, Tank, Tank, Tank, Tank } },
+	{ delay = DateTime.Seconds(32), units = { Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank , Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank , Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank, Tank } },
 }
 
 LastWave = false
 
 ExitTriggerArea = { ExitWaypoint1.Location, ExitWaypoint2.Location }
+
+EntryWaypoints =
+{
+	{ EntryWaypoint1.Location, ExitWaypoint1.Location },
+	{ EntryWaypoint2.Location, ExitWaypoint2.Location }
+}
 
 WorldLoaded = function()
 	Camera.Position = CenterCamera.CenterPosition
@@ -67,7 +73,8 @@ SendNextWave = function()
 	local wave = Waves[CurrentWave]
 	Trigger.AfterDelay(wave.delay, function()
 		Utils.Do(wave.units, function(units)
-			Attackers = Reinforcements.Reinforce(EnemyPlayer, units, { EntryWaypoint1.Location, ExitWaypoint1.Location })
+			Attackers = Reinforcements.Reinforce(EnemyPlayer, units, Utils.Random(EntryWaypoints))
+			Unstuck(Attackers)
 		end)
 		UpdateGameStateText()
 		if CurrentWave < #Waves then
@@ -75,6 +82,17 @@ SendNextWave = function()
 			SendNextWave()
 		else
 			LastWave = true
+		end
+	end)
+end
+
+Unstuck = function(actors)
+	Utils.Do(actors, function(actor)
+		if not actor.IsDead then
+			Trigger.OnIdle(actor, function()
+				actor.MoveIntoWorld(EntryWaypoint1.Location)
+				actor.Move(ExitWaypoint1.Location)
+			end)
 		end
 	end)
 end

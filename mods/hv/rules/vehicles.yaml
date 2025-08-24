@@ -99,6 +99,7 @@ AATANK:
 		Range: 4c0
 	Turreted:
 		TurnSpeed: 40
+		Offset: 0,0,200
 	Armament:
 		Weapon: Patriot
 		Recoil: 125
@@ -126,6 +127,8 @@ AATANK2:
 		LocalOffset: 200,0,200
 	WithTurretAttackAnimation:
 		Sequence: shoot
+	Turreted:
+		Offset: 0,0,150
 
 APC:
 	Inherits: ^TrackedVehicle
@@ -186,6 +189,9 @@ APC:
 		Image: energyball
 		Sequence: teleport-large
 	-Passenger:
+	FireWarheadsOnDeath:
+		Weapon: UnitExplodeLarge
+		EmptyWeapon: UnitExplodeLarge
 
 ARTILLERY:
 	Inherits: ^TrackedVehicle
@@ -235,9 +241,8 @@ ARTILLERY:
 		FacingTolerance: 0
 	WithMuzzleOverlay:
 	FireWarheadsOnDeath:
-		Weapon: ArtilleryExplode
-		EmptyWeapon: UnitExplodeSmall
-		LoadedChance: 75
+		Weapon: UnitExplodeMedium
+		EmptyWeapon: UnitExplodeMedium
 
 RADARTANK:
 	Inherits: ^TrackedVehicle
@@ -290,7 +295,8 @@ RADARTANK:
 		UndeployOnPickup: true
 		Facing: 512
 		AllowedTerrainTypes: Clear, Road, Crater, Grass, Grass Ramp, Grass Pit, Ore, Mountain, Mountain Ramp, Rock, Ice, Snow, Snow Ramp, Sand, Sand Ramp, Black Sand, Black Sand Ramp, Stone, Tech, Dirt
-		Voice: Move
+		Voice: Deploy
+		SmartDeploy: true
 	Repairable:
 		RequireForceMoveCondition: !undeployed
 	WithSpriteBody@DEPLOYED:
@@ -309,6 +315,8 @@ RADARTANK:
 		Range: 16c0
 		RequiresCondition: !jammed && deployed
 		DetectionTypes: Cloak, Underwater
+	Voiced:
+		VoiceSet: RadarTankVoice
 
 REPAIRTANK:
 	Inherits: ^TrackedVehicle
@@ -441,7 +449,7 @@ RAILGUNTANK:
 		Description: actor-railguntank.description
 	Armament:
 		Weapon: railgun
-		LocalOffset: 325,400,0
+		LocalOffset: 325,450,0
 	AttackFrontal:
 		PauseOnCondition: jammed
 		Voice: Attack
@@ -499,7 +507,7 @@ LIGHTNINGTANK:
 		Range: 4c0
 	Armament:
 		Weapon: VoltageArc
-		LocalOffset: 400,0,0
+		LocalOffset: 500,0,0
 	AttackFrontal:
 		PauseOnCondition: jammed
 		Voice: Attack
@@ -615,8 +623,12 @@ DUALMERCTANK:
 	Inherits: MERCTANK
 	Buildable:
 		BuildPaletteOrder: 90
-		Description: actor-dualmerctank-description
-	-Encyclopedia:
+		Description: actor-dualmerctank.description
+	Tooltip:
+		Name: actor-dualmerctank.name
+		GenericName: actor-dualmerctank.generic-name
+	Encyclopedia:
+		Description: actor-dualmerctank.encyclopedia
 	Selectable:
 		Class: dualmerctank
 	Armament:
@@ -918,10 +930,10 @@ MISSILETANK:
 		Range: 3c0
 	Turreted:
 		TurnSpeed: 40
-		Offset: -250,-50,100
+		Offset: -200,-50,100
 	Armament:
 		Weapon: MissileTankRocket
-		LocalOffset: 500,0,0
+		LocalOffset: 500,200,0, 500,-200,0, 500,0,0
 	AttackTurreted:
 		PauseOnCondition: jammed
 		Voice: Attack
@@ -980,6 +992,7 @@ HACKERTANK:
 		RequiresCondition: !controlling
 	GrantConditionOnDeploy:
 		DeployedCondition: deployed
+		SmartDeploy: true
 	CreatesShroud:
 		Range: 7c0
 		RequiresCondition: deployed
@@ -1164,3 +1177,101 @@ CVIT:
 		PlayerExperience: 5
 	SpawnActorOnDeath:
 		Actor: moneycube
+
+FIRETRUCK:
+	Inherits: ^Vehicle
+	Inherits@AutoTarget: ^AutoTargetGroundAssaultMove
+	AutoTargetPriority@Default:
+		ValidTargets: Fire
+	AutoTargetPriority@AttackAnything:
+		ValidTargets: Fire
+	Valued:
+		Cost: 750
+	Tooltip:
+		Name: actor-firetruck.name
+		GenericName: actor-firetruck.generic-name
+	Armament:
+		Weapon: WaterCannon
+		LocalOffset: 400,-50,0
+		PauseOnCondition: !ammo
+	AmmoPool:
+		Ammo: 500
+		AmmoCondition: ammo
+	WithAmmoPipsDecoration:
+		Position: BottomLeft
+		Margin: 4, 3
+		RequiresSelection: true
+		PipCount: 4
+	AttackMove:
+		TargetLineColor: 0000FF
+	AutoTarget:
+		ScanRadius: 10
+	AttackTurreted:
+		Voice: Action
+		TargetLineColor: 0000FF
+	Turreted:
+		TurnSpeed: 25
+		Offset: 200,0,150
+	WithSpriteTurret:
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Health:
+		HP: 60000
+	Armor:
+		Type: Heavy
+	Mobile:
+		Speed: 90
+	RevealsShroud:
+		Range: 6c0
+	Voiced:
+		VoiceSet: CarVoice
+
+WATERTANK:
+	Inherits: ^TrackedVehicle
+	Inherits@AutoTarget: ^AutoTargetGroundAssaultMove
+	AutoTargetPriority@Default:
+		ValidTargets: Fire
+	AutoTargetPriority@AttackAnything:
+		ValidTargets: Fire
+	Valued:
+		Cost: 1250
+	Tooltip:
+		Name: actor-watertank.name
+		GenericName: actor-watertank.generic-name
+	Armament:
+		Weapon: WaterSuperCannon
+		Recoil: 125
+		RecoilRecovery: 38
+		LocalOffset: 400,-100,0, 400,100,0
+		PauseOnCondition: !ammo
+	AmmoPool:
+		Ammo: 100
+		AmmoCondition: ammo
+	WithAmmoPipsDecoration:
+		Position: BottomLeft
+		Margin: 4, 3
+		RequiresSelection: true
+		PipCount: 5
+	AttackTurreted:
+		Voice: Action
+		TargetLineColor: 0000FF
+	Turreted:
+		TurnSpeed: 25
+		Offset: 200,0,180
+	WithSpriteTurret:
+	AttackMove:
+		TargetLineColor: 0000FF
+	AutoTarget:
+		ScanRadius: 10
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Health:
+		HP: 60000
+	Armor:
+		Type: Heavy
+	Mobile:
+		Speed: 71
+	RevealsShroud:
+		Range: 6c0
+	Voiced:
+		VoiceSet: CarVoice

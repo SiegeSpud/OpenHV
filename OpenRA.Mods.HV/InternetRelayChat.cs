@@ -1,6 +1,6 @@
 #region Copyright & License Information
 /*
- * Copyright 2023-2024 The OpenHV Developers (see AUTHORS)
+ * Copyright 2023-2025 The OpenHV Developers (see AUTHORS)
  * This file is part of OpenRA, which is free software. It is made
  * available to you under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of
@@ -19,7 +19,7 @@ using OpenRA.Primitives;
 namespace OpenRA.Mods.HV
 {
 	public enum ChatConnectionStatus { Disconnected, Connecting, Connected, Disconnecting, Joined, Error }
-	public enum ChatMessageType { Message, PrivateMessage, Notification }
+	public enum ChatMessageType { Message, Notification }
 
 	public sealed class ChatUser
 	{
@@ -75,11 +75,12 @@ namespace OpenRA.Mods.HV
 		public readonly string QuitMessage = "Battle control terminated!";
 		public readonly string TimeStampFormat = "HH:mm";
 
-		readonly IrcClient client = new();
+		IrcClient client;
+		string nickname;
 		volatile Channel channel;
 
 		public readonly ObservableSortedDictionary<string, ChatUser> Users = new(StringComparer.InvariantCultureIgnoreCase);
-		public readonly ObservableList<ChatMessage> History = new();
+		public readonly ObservableList<ChatMessage> History = [];
 
 		volatile string topic;
 		public string Topic { get { return topic; } }
@@ -87,13 +88,20 @@ namespace OpenRA.Mods.HV
 		volatile ChatConnectionStatus connectionStatus = ChatConnectionStatus.Disconnected;
 		public ChatConnectionStatus ConnectionStatus { get { return connectionStatus; } }
 
-		string nickname;
-
 		public InternetRelayChat()
 		{
-			client.Encoding = System.Text.Encoding.UTF8;
-			client.SendDelay = 100;
-			client.ActiveChannelSyncing = true;
+			Log.AddChannel("irc", "irc.log");
+		}
+
+		void Initialize()
+		{
+			client = new()
+			{
+				Encoding = System.Text.Encoding.UTF8,
+				EnableUTF8Recode = true,
+				SendDelay = 100,
+				ActiveChannelSyncing = true
+			};
 
 			client.OnConnecting += OnConnecting;
 			client.OnConnected += OnConnected;
@@ -102,22 +110,49 @@ namespace OpenRA.Mods.HV
 			client.OnError += OnError;
 			client.OnKick += OnKick;
 
-			Log.AddChannel("irc", "irc.log");
-			client.OnRawMessage += (_, e) => Game.RunAfterTick(() => Log.Write("irc", e.Data.RawMessage));
+			client.OnRawMessage += OnRawMessage;
 			client.OnJoin += OnJoin;
 			client.OnChannelActiveSynced += OnChannelActiveSynced;
-			client.OnTopic += (_, e) => topic = e.Topic;
-			client.OnTopicChange += (_, e) => topic = e.NewTopic;
+			client.OnTopic += OnTopic;
+			client.OnTopicChange += OnTopicChange;
 			client.OnNickChange += OnNickChange;
 
-			client.OnChannelMessage += (_, e) => AddMessage(e.Data.Nick, e.Data.Message, e.Data.RawMessageArray[1]);
-			client.OnChannelNotice += (_, e) => AddNotification(e.Data.Message);
-			client.OnOp += (_, e) => SetUserOp(e.Whom, true);
-			client.OnDeop += (_, e) => SetUserOp(e.Whom, false);
-			client.OnVoice += (_, e) => SetUserVoiced(e.Whom, true);
-			client.OnDevoice += (_, e) => SetUserVoiced(e.Whom, false);
+			client.OnChannelMessage += OnChannelMessage;
+			client.OnChannelNotice += OnChannelNotice;
+			client.OnQueryNotice += OnQueryNotice;
+			client.OnOp += OnOp;
+			client.OnDeop += OnDeop;
+			client.OnVoice += OnVoice;
+			client.OnDevoice += OnDevoice;
 			client.OnPart += OnPart;
 			client.OnQuit += OnQuit;
+		}
+
+		void OnChannelMessage(object sender, IrcEventArgs e)
+		{
+			var message = new ChatMessage(DateTime.Now, TimeStampFormat, ChatMessageType.Message, e.Data.Nick, e.Data.Message);
+			Game.RunAfterTick(() => History.Add(message));
+		}
+
+		void OnQueryNotice(object sender, IrcEventArgs e)
+		{
+			if (e.Data.Nick == "HistServ")
+				AddHistory(e.Data);
+		}
+
+		void OnChannelNotice(object sender, IrcEventArgs e)
+		{
+			AddNotification(e.Data.Message);
+		}
+
+		void OnOp(object sender, OpEventArgs e)
+		{
+			SetUserOp(e.Whom, true);
+		}
+
+		void OnDeop(object sender, DeopEventArgs e)
+		{
+			SetUserOp(e.Whom, false);
 		}
 
 		void SetUserOp(string whom, bool isOp)
@@ -127,6 +162,16 @@ namespace OpenRA.Mods.HV
 				if (Users.TryGetValue(whom, out var user))
 					user.IsOp = isOp;
 			});
+		}
+
+		void OnVoice(object sender, VoiceEventArgs e)
+		{
+			SetUserVoiced(e.Whom, true);
+		}
+
+		void OnDevoice(object sender, DevoiceEventArgs e)
+		{
+			SetUserVoiced(e.Whom, false);
 		}
 
 		void SetUserVoiced(string whom, bool isVoiced)
@@ -140,6 +185,9 @@ namespace OpenRA.Mods.HV
 
 		public void Connect(string nickname)
 		{
+			if (client == null)
+				Initialize();
+
 			if (client.IsConnected || !IsValidNickname(nickname))
 				return;
 
@@ -168,7 +216,7 @@ namespace OpenRA.Mods.HV
 
 		void AddNotification(string text)
 		{
-			if (text == "----" || text.StartsWith("**", StringComparison.Ordinal) || text.StartsWith("<", StringComparison.Ordinal))
+			if (text == "----" || text.StartsWith("**", StringComparison.Ordinal) || text.StartsWith('<'))
 				return;
 
 			if (text.StartsWith("Image", StringComparison.Ordinal))
@@ -185,15 +233,15 @@ namespace OpenRA.Mods.HV
 			});
 		}
 
-		void AddMessage(string nick, string text, string code = "")
+		void AddHistory(IrcMessageData data)
 		{
-			var type = code == "PRIVMSG" ? ChatMessageType.PrivateMessage : ChatMessageType.Message;
-			var message = new ChatMessage(DateTime.Now, TimeStampFormat, type, nick, text);
-			Game.RunAfterTick(() =>
+			if (DateTime.TryParseExact(data.MessageArray[0], "HH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.None, out var time))
 			{
-				History.Add(message);
-				Log.Write("irc", text);
-			});
+				var nick = data.MessageArray[1].Trim('<', '>');
+				var text = string.Join(" ", data.MessageArray.Skip(2));
+				var message = new ChatMessage(time, TimeStampFormat, ChatMessageType.Message, nick, text);
+				Game.RunAfterTick(() => History.Add(message));
+			}
 		}
 
 		void OnConnecting(object sender, EventArgs e)
@@ -219,8 +267,6 @@ namespace OpenRA.Mods.HV
 
 		void OnDisconnected(object sender, EventArgs e)
 		{
-			Game.RunAfterTick(Users.Clear);
-
 			// Keep the chat window open if there is an error
 			// It will be cleared by the Disconnect button
 			if (connectionStatus != ChatConnectionStatus.Error)
@@ -275,7 +321,17 @@ namespace OpenRA.Mods.HV
 				Game.RunAfterTick(() =>
 					Users.Add(user.Nick, new ChatUser(user.Nick, user.IsOp, user.IsVoice)));
 
-			client.WriteLine($"history {channel.Name} 24h");
+			client.WriteLine($"HISTSERV PLAY {channel.Name} 24h");
+		}
+
+		void OnTopic(object sender, TopicEventArgs e)
+		{
+			topic = e.Topic;
+		}
+
+		void OnTopicChange(object sender, TopicChangeEventArgs e)
+		{
+			topic = e.NewTopic;
 		}
 
 		void OnNickChange(object sender, NickChangeEventArgs e)
@@ -290,6 +346,11 @@ namespace OpenRA.Mods.HV
 				Users.Remove(e.OldNickname);
 				Users.Add(e.NewNickname, new ChatUser(e.NewNickname, user.IsOp, user.IsVoiced));
 			});
+		}
+
+		void OnRawMessage(object sender, IrcEventArgs e)
+		{
+			Game.RunAfterTick(() => Log.Write("irc", e.Data.RawMessage));
 		}
 
 		void OnQuit(object sender, QuitEventArgs e)
@@ -317,7 +378,7 @@ namespace OpenRA.Mods.HV
 				return dirty;
 
 			// TODO: some special chars are allowed as well, but not at every position
-			var clean = new string(dirty.Where(c => char.IsLetterOrDigit(c)).ToArray());
+			var clean = new string(dirty.Where(char.IsLetterOrDigit).ToArray());
 
 			if (string.IsNullOrEmpty(clean))
 				return null;
@@ -346,7 +407,8 @@ namespace OpenRA.Mods.HV
 			try
 			{
 				client.SendMessage(SendType.Message, channel.Name, text);
-				AddMessage(client.Nickname, text);
+				var message = new ChatMessage(DateTime.Now, TimeStampFormat, ChatMessageType.Message, client.Nickname, text);
+				Game.RunAfterTick(() => History.Add(message));
 			}
 			catch (NotConnectedException) { }
 		}
@@ -382,6 +444,45 @@ namespace OpenRA.Mods.HV
 			client.RfcQuit(QuitMessage);
 
 			AddNotification($"Disconnecting from {client.Address}...");
+			client.Disconnect();
+			Dispose();
+		}
+
+		void Unsubsribe()
+		{
+			if (client == null)
+				return;
+
+			client.OnConnecting -= OnConnecting;
+			client.OnConnected -= OnConnected;
+			client.OnDisconnecting -= OnDisconnecting;
+			client.OnDisconnected -= OnDisconnected;
+			client.OnError -= OnError;
+			client.OnKick -= OnKick;
+
+			client.OnRawMessage -= OnRawMessage;
+			client.OnJoin -= OnJoin;
+			client.OnChannelActiveSynced -= OnChannelActiveSynced;
+			client.OnTopic -= OnTopic;
+			client.OnTopicChange -= OnTopicChange;
+			client.OnNickChange -= OnNickChange;
+
+			client.OnChannelMessage -= OnChannelMessage;
+			client.OnChannelNotice -= OnChannelNotice;
+			client.OnQueryNotice -= OnQueryNotice;
+			client.OnOp -= OnOp;
+			client.OnDeop -= OnDeop;
+			client.OnVoice -= OnVoice;
+			client.OnDevoice -= OnDevoice;
+			client.OnPart -= OnPart;
+			client.OnQuit -= OnQuit;
+		}
+
+		public void Dispose()
+		{
+			Users.Clear();
+			Unsubsribe();
+			client = null;
 		}
 	}
 }

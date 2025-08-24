@@ -44,7 +44,7 @@ GUNSHIP:
 		PersistentTargeting: false
 		OpportunityFire: false
 	Aircraft:
-		CruiseAltitude: 2560
+		CruiseAltitude: 2c512
 		InitialFacing: 768
 		TurnSpeed: 20
 		Speed: 200
@@ -66,6 +66,69 @@ GUNSHIP:
 		TrailLength: 12
 	Selectable:
 		Bounds: 1024, 1024
+
+GUNSHIP2:
+	Inherits: ^Helicopter
+	Inherits@AutoTarget: ^AutoTargetAllAssaultMove
+	Inherits@MagazineCasing: ^DropShellCasing
+	Inherits@Smoke: ^SmokeEmitter
+	Valued:
+		Cost: 2000
+	Tooltip:
+		Name: actor-gunship.name
+	Buildable:
+		Queue: Aircraft
+		BuildPaletteOrder: 30
+		Prerequisites: ~disabled
+		Description: actor-gunship.description
+	Encyclopedia:
+		Description: actor-gunship.encyclopedia
+		Order: 5
+		Scale: 3
+		Category: Aircraft
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Health:
+		HP: 10000
+	RevealsShroud:
+		Range: 10c0
+		MinRange: 4c0
+		Type: GroundPosition
+		RevealGeneratedShroud: False
+	RevealsShroud@Hacked:
+		Range: 4c0
+		Type: GroundPosition
+	Aircraft:
+		TurnSpeed: 20
+		Speed: 115
+	Voiced:
+		VoiceSet: GunshipVoice
+	AttackFrontal:
+		RequiresCondition: airborne
+		FacingTolerance: 8
+	Armament@Ground:
+		Name: primary
+		Weapon: HelicopterChainGunGround
+		LocalOffset: 50,0,0
+	Armament@Air:
+		Name: secondary
+		Weapon: HelicopterChainGunAir
+		LocalOffset: 50,0,0
+	Selectable:
+		Bounds: 1228, 1228
+	WithAttackAnimation@Primary:
+		Sequence: shoot
+	WithAttackAnimation@Secondary:
+		Armament: secondary
+		Sequence: shoot		
+	Contrail@Right:
+		Offset: -620,-130,0
+		TrailLength: 10
+		ZOffset: -64
+	Contrail@Left:
+		Offset: -620,130,0
+		TrailLength: 10
+		ZOffset: -64
 
 JET:
 	Inherits: ^Plane
@@ -105,7 +168,7 @@ JET:
 		PersistentTargeting: false
 		OpportunityFire: false
 	Aircraft:
-		CruiseAltitude: 2560
+		CruiseAltitude: 2c512
 		InitialFacing: 768
 		TurnSpeed: 40
 		Speed: 220
@@ -177,7 +240,7 @@ JET2:
 		PersistentTargeting: false
 		OpportunityFire: false
 	Aircraft:
-		CruiseAltitude: 2560
+		CruiseAltitude: 2c512
 		InitialFacing: 768
 		TurnSpeed: 20
 		Speed: 155
@@ -495,6 +558,7 @@ CHOPPER:
 		TurnSpeed: 20
 		Speed: 135
 		AltitudeVelocity: 0c58
+		LandAltitude: 0c0
 		LandableTerrainTypes: Clear, Ore, Crater, Road, Grass, Grass Pit, Mountain, Snow, Red Snow, Sand, Black Sand, Stone, Tech, Rail, Blocked, Dirt
 	Voiced:
 		VoiceSet: TransportHelicopterVoice
@@ -529,6 +593,10 @@ CHOPPER:
 	-GrantRandomCondition@SpawnPilot:
 	WithAircraftLandingEffect:
 		Image: landing
+	FireWarheadsOnDeath:
+		Weapon: UnitExplodeLarge
+		EmptyWeapon: UnitExplodeLarge
+		RequiresCondition: !airborne
 
 CHOPPER.Husk:
 	Inherits: ^PlaneHusk
@@ -538,7 +606,7 @@ CHOPPER.Husk:
 		TurnSpeed: 24
 		Speed: 86
 	FallsToEarth:
-		Explosion: UnitExplodeLarge
+		Explosion: UnitExplodeLargeDamaging
 		Velocity: 43
 		MaximumSpinSpeed: 64
 	LeavesTrails:
@@ -547,6 +615,23 @@ CHOPPER.Husk:
 		Image: smoke
 		SpawnAtLastPosition: false
 		Type: CenterPosition
+	LeavesTrails@ExplosionMain:
+		Offsets: 250,0,0
+		MovingInterval: 5
+		Image: explosion
+		Sequences: medium_3
+		SpawnAtLastPosition: false
+		Type: CenterPosition
+	LeavesTrails@ExplosionSides:
+		Offsets: 550,0,0, 250,300,0, -50,0,0, 250,-300,0
+		MovingInterval: 6
+		Image: explosion
+		Sequences: small_2
+		SpawnAtLastPosition: false
+		Type: CenterPosition
+	AmbientSound:
+		SoundFiles: flame_explode_magnuswaker.ogg
+		Interval: 8
 	RevealsShroud:
 		Range: 4c0
 		MinRange: 2c0
@@ -638,6 +723,7 @@ DROPSHIP:
 	Aircraft:
 		TurnSpeed: 20
 		Speed: 135
+		LandAltitude: 0c0
 		AltitudeVelocity: 0c58
 		InitialFacing: 512
 		LandableTerrainTypes: Clear, Ore, Crater, Road, Grass, Grass Pit, Mountain, Snow, Red Snow, Sand, Black Sand, Stone, Tech, Rail, Blocked, Dirt
@@ -677,6 +763,10 @@ DROPSHIP:
 	-FireWarheadsOnDeath@SpawnPilot:
 	WithAircraftLandingEffect:
 		Image: landing
+	FireWarheadsOnDeath:
+		Weapon: UnitExplodeLarge
+		EmptyWeapon: UnitExplodeLarge
+		RequiresCondition: !airborne
 
 DROPSHIP.Husk:
 	Inherits: ^PlaneHusk
@@ -686,14 +776,31 @@ DROPSHIP.Husk:
 		TurnSpeed: 24
 		Speed: 86
 	FallsToEarth:
-		Explosion: UnitExplodeLarge
+		Explosion: UnitExplodeLargeDamaging
 		Velocity: 43
 	LeavesTrails:
-		Offsets: -853,0,171
+		Offsets: -250,0,171
 		MovingInterval: 2
 		Image: smoke
 		SpawnAtLastPosition: false
 		Type: CenterPosition
+	LeavesTrails@ExplosionMain:
+		Offsets: 250,0,0
+		MovingInterval: 5
+		Image: explosion
+		Sequences: medium_3
+		SpawnAtLastPosition: false
+		Type: CenterPosition
+	LeavesTrails@ExplosionSides:
+		Offsets: 550,0,0, 250,300,0, -50,0,0, 250,-300,0
+		MovingInterval: 6
+		Image: explosion
+		Sequences: small_2
+		SpawnAtLastPosition: false
+		Type: CenterPosition
+	AmbientSound:
+		SoundFiles: flame_explode_magnuswaker.ogg
+		Interval: 8
 	RevealsShroud:
 		Range: 4c0
 		MinRange: 2c0
@@ -733,6 +840,7 @@ DRONE:
 		AltitudeVelocity: 240
 		VTOL: true
 		Repulsable: false
+		LandAltitude: 0c0
 	AttackAircraft:
 		FacingTolerance: 92
 		Voice: Attack
@@ -773,6 +881,7 @@ DRONE2:
 		AltitudeVelocity: 240
 		VTOL: true
 		Repulsable: false
+		LandAltitude: 0c0
 	AttackAircraft:
 		FacingTolerance: 256
 		Voice: Attack
@@ -801,11 +910,21 @@ DROPPOD2:
 
 LANDEDPOD:
 	Inherits: ^Prop
-	FireWarheadsOnDeath:
-		Weapon: DropPodExplode
-		EmptyWeapon: DropPodExplode
+	FloatingSpriteEmitter:
+		Offset: 0,450,0
+		Palette: effect
+		Image: smoke
+		Sequences: idle
+		Lifetime: 8
+		Speed: 10
+		Gravity: 40
+		SpawnFrequency: 4, 8
+		RandomFacing: true
+		RandomRate: 4
+		TurnRate: 3
+		Duration: -1
 	ChangesHealth:
-		Step: -250
+		Step: -500
 		StartIfBelow: 101
 		Delay: 6
 	Health:
@@ -815,10 +934,14 @@ LANDEDPOD:
 	HitShape:
 	Armor:
 		Type: Heavy
+	WithDeathAnimation:
+		DeathSequencePalette: green
+		FallbackSequence: die
 	-ShakeOnDeath:
 	-FireProjectilesOnDeath:
 	-MapEditorData:
 	-WithIdleOverlay@Shadow:
+	-FireWarheadsOnDeath:
 
 BOMBER:
 	Inherits: ^SpawnedPlane
@@ -860,6 +983,9 @@ BOMBER:
 		FacingTolerance: 512
 	Armament:
 		Weapon: Bomb
+	FireWarheadsOnDeath:
+		Weapon: UnitExplodeMedium
+		EmptyWeapon: UnitExplodeMedium
 
 CARGOSHIP:
 	Inherits: ^CargoPlane
@@ -873,7 +999,7 @@ CARGOSHIP:
 		Speed: 150
 		VTOL: True
 		MaximumPitch: 36
-		CruiseAltitude: 2560
+		CruiseAltitude: 2c512
 		TurnToLand: False
 	Tooltip:
 		Name: actor-cargoship-name
@@ -893,7 +1019,7 @@ AIRLIFTER:
 		Speed: 200
 		VTOL: True
 		MaximumPitch: 36
-		CruiseAltitude: 2560
+		CruiseAltitude: 2c512
 		TurnToLand: False
 	Tooltip:
 		Name: actor-airlifter-name
@@ -983,6 +1109,9 @@ MOTHERSHIP:
 		VoiceSet: MotherShipVoice
 	-GrantRandomCondition@SpawnPilot:
 	-FireWarheadsOnDeath@SpawnPilot:
+	Hovers@Cruising:
+		BobDistance: -32
+		InitialHeight: 32
 
 MOTHERSHIP.Husk:
 	Inherits: ^PlaneHusk
@@ -1012,15 +1141,29 @@ MOTHERSHIP.Husk:
 		Image: smoke
 		SpawnAtLastPosition: false
 		Type: CenterPosition
-	LeavesTrails@Explosion:
-		Offsets: 0,0,171
-		MovingInterval: 10
+	LeavesTrails@ExplosionMain:
+		Offsets: 500,0,0
+		MovingInterval: 5
 		Image: explosion
 		Sequences: medium_3
 		SpawnAtLastPosition: false
 		Type: CenterPosition
+	LeavesTrails@ExplosionSides:
+		Offsets: 1100,0,0, 500,600,0, -100,0,0, 500,-600,0
+		MovingInterval: 6
+		Image: explosion
+		Sequences: medium_3
+		SpawnAtLastPosition: false
+		Type: CenterPosition
+	LeavesTrails@ExplosionDiagonals:
+		Offsets: 800,300,0, 800,-300,0, 200,300,0, 200,-300,0
+		MovingInterval: 4
+		Image: explosion
+		Sequences: small_2
+		SpawnAtLastPosition: false
+		Type: CenterPosition
 	AmbientSound:
-		SoundFiles: explosion02.ogg, explosion03.ogg
+		SoundFiles: flame_explode_magnuswaker.ogg
 		Interval: 5
 	RevealsShroud:
 		Range: 4c0
@@ -1123,6 +1266,9 @@ BATTLESHIP:
 		Palette: shadow
 	-GrantRandomCondition@SpawnPilot:
 	-FireWarheadsOnDeath@SpawnPilot:
+	Hovers@Cruising:
+		BobDistance: -32
+		InitialHeight: 32
 
 BATTLESHIP.Husk:
 	Inherits: ^PlaneHusk
@@ -1152,15 +1298,29 @@ BATTLESHIP.Husk:
 		Image: smoke
 		SpawnAtLastPosition: false
 		Type: CenterPosition
-	LeavesTrails@Explosion:
-		Offsets: 0,0,171
-		MovingInterval: 10
+	LeavesTrails@ExplosionMain:
+		Offsets: 500,0,0
+		MovingInterval: 5
 		Image: explosion
 		Sequences: medium_3
 		SpawnAtLastPosition: false
 		Type: CenterPosition
+	LeavesTrails@ExplosionSides:
+		Offsets: 1100,0,0, 500,600,0, -100,0,0, 500,-600,0
+		MovingInterval: 6
+		Image: explosion
+		Sequences: medium_3
+		SpawnAtLastPosition: false
+		Type: CenterPosition
+	LeavesTrails@ExplosionDiagonals:
+		Offsets: 800,300,0, 800,-300,0, 200,300,0, 200,-300,0
+		MovingInterval: 4
+		Image: explosion
+		Sequences: small_2
+		SpawnAtLastPosition: false
+		Type: CenterPosition
 	AmbientSound:
-		SoundFiles: explosion02.ogg, explosion03.ogg
+		SoundFiles: flame_explode_magnuswaker.ogg
 		Interval: 5
 	RevealsShroud:
 		Range: 4c0

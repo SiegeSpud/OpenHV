@@ -41,6 +41,7 @@ FileSystem: DefaultFileSystem
 		hv|bits/audio/flamewh33l/
 		hv|bits/audio/timbeek/
 		hv|bits/audio/pd/
+		hv|bits/audio/raxi88/radartank
 
 MapFolders:
 	hv|maps: System
@@ -88,6 +89,7 @@ Weapons:
 	hv|weapons/debris.yaml
 	hv|weapons/fake.yaml
 	hv|weapons/common.yaml
+	hv|weapons/firefighting.yaml
 
 TileSets:
 	hv|tileset.yaml
@@ -125,6 +127,7 @@ ChromeLayout:
 	hv|chrome/mainmenu-prompts.yaml
 	common|chrome/settings.yaml
 	common|chrome/settings-display.yaml
+	common|chrome/settings-gameplay.yaml
 	common|chrome/settings-audio.yaml
 	common|chrome/settings-input.yaml
 	common|chrome/settings-hotkeys.yaml
@@ -152,7 +155,7 @@ ChromeLayout:
 	common|chrome/musicplayer.yaml
 	common|chrome/tooltips.yaml
 	common|chrome/assetbrowser.yaml
-	common|chrome/missionbrowser.yaml
+	hv|chrome/missionbrowser.yaml
 	common|chrome/confirmation-dialogs.yaml
 	hv|chrome/editor.yaml
 	common|chrome/playerprofile.yaml
@@ -214,38 +217,41 @@ Fonts:
 	Tiny:
 		Font: hv|Inconsolata-Regular.ttf
 		Size: 10
-		Ascender: 9
+		Ascender: 8
 	TinyBold:
 		Font: hv|Inconsolata-Bold.ttf
 		Size: 10
-		Ascender: 9
+		Ascender: 8
 	Small:
 		Font: hv|Inconsolata-Regular.ttf
 		Size: 12
-		Ascender: 10
+		Ascender: 9
 	Regular:
 		Font: hv|Inconsolata-Regular.ttf
-		Size: 13
-		Ascender: 10
+		Size: 14
+		Ascender: 11
 	Bold:
+		Font: hv|Inconsolata-Bold.ttf
+		Size: 14
+		Ascender: 11
+	MediumBold:
+		Font: hv|Inconsolata-Bold.ttf
+		Size: 18
+		Ascender: 14
+	LargeBold:
 		Font: hv|Inconsolata-Bold.ttf
 		Size: 16
 		Ascender: 7
-	MediumBold:
-		Font: hv|Inconsolata-Bold.ttf
-		Size: 20
-		Ascender: 10
 	BigBold:
 		Font: hv|Inconsolata-Bold.ttf
-		Size: 22
-		Ascender: 12
+		Size: 24
+		Ascender: 18
 	Title:
 		Font: hv|PressStart2P.ttf
 		Size: 20
 		Ascender: 14
 
 MapGrid:
-	TileSize: 20, 20
 	Type: Rectangular
 	SubCellOffsets: 0,0,0, -256,-256,0, 256,-256,0, 0,256,0
 	DefaultSubCell: 1

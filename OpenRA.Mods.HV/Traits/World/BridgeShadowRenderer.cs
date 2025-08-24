@@ -73,9 +73,9 @@ namespace OpenRA.Mods.Common.Traits
 				colors.Add(resourceIndex, info.Color);
 			}
 
-			for (var i = 0; i < map.MapSize.X; i++)
+			for (var i = 0; i < map.MapSize.Width; i++)
 			{
-				for (var j = 0; j < map.MapSize.Y; j++)
+				for (var j = 0; j < map.MapSize.Height; j++)
 				{
 					var cell = new MPos(i, j);
 					if (colors.TryGetValue(map.Resources[cell].Type, out var color))
@@ -92,11 +92,11 @@ namespace OpenRA.Mods.Common.Traits
 		protected readonly BridgeShadowRendererInfo Info;
 		protected readonly IResourceLayer ResourceLayer;
 		protected readonly CellLayer<RendererCellContents> RenderContents;
-		protected readonly Dictionary<string, ISpriteSequence> Variants = new();
+		protected readonly Dictionary<string, ISpriteSequence> Variants = [];
 		protected readonly World World;
 
-		readonly HashSet<CPos> dirty = new();
-		readonly Queue<CPos> cleanDirty = new();
+		readonly HashSet<CPos> dirty = [];
+		readonly Queue<CPos> cleanDirty = [];
 		TerrainSpriteLayer spriteLayer;
 		bool disposed;
 

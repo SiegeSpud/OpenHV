@@ -41,12 +41,12 @@ Cursors:
 	bits/cursors2.png: cursor
 		default:
 			Start: 0
-			X: 0
-			Y: -4
+			X: -3
+			Y: -8
 		default-minimap:
 			Start: 0
-			X: 0
-			Y: -4
+			X: -3
+			Y: -8
 		generic-blocked:
 			Start: 14
 			X: 0
@@ -77,10 +77,10 @@ Cursors:
 			Start: 0
 			Length: 6
 		attackoutsiderange:
-			Start: 0
+			Start: 47
 			Length: 6
 		attackoutsiderange-minimap:
-			Start: 0
+			Start: 47
 			Length: 6
 		ability:
 			Start: 36

@@ -10,13 +10,12 @@ rifleman:
 		Facings: 8
 		Tick: 50
 	die:
-		Filename: bits/poddeath.png
+		Filename: bits/pod-death.png
 		Length: 7
 		Tick: 80
 		Offset: 0,-2
 	icon:
-		Filename: bits/units-icons.png
-		Start: 0
+		Filename: bits/rifleman-icon.png
 
 rocketeer:
 	idle:
@@ -28,13 +27,12 @@ rocketeer:
 		Facings: 8
 		Tick: 50
 	die:
-		Filename: bits/poddeath.png
+		Filename: bits/pod-death.png
 		Length: 7
 		Tick: 80
 		Offset: 0,-2
 	icon:
-		Filename: bits/units-icons.png
-		Start: 1
+		Filename: bits/rocketeer-icon.png
 
 mortar:
 	idle:
@@ -86,13 +84,12 @@ mortar:
 		Facings: 8
 		Tick: 50
 	die:
-		Filename: bits/poddeath.png
+		Filename: bits/pod-death.png
 		Length: 7
 		Tick: 80
 		Offset: 0,-2
 	icon:
-		Filename: bits/units-icons.png
-		Start: 41
+		Filename: bits/mortar-icon.png
 
 sniper:
 	idle:
@@ -104,54 +101,50 @@ sniper:
 		Facings: 8
 		Tick: 50
 	die:
-		Filename: bits/poddeath.png
+		Filename: bits/pod-death.png
 		Length: 7
 		Tick: 80
 		Offset: 0,-2
 	icon:
-		Filename: bits/units-icons.png
-		Start: 44
+		Filename: bits/sniper-icon.png
 
 technician:
 	idle:
 		Filename: bits/technician.png
 		Facings: 8
 	die:
-		Filename: bits/poddeath.png
+		Filename: bits/pod-death.png
 		Length: 7
 		Tick: 80
 		Offset: 0,-2
 	icon:
-		Filename: bits/units-icons.png
-		Start: 42
+		Filename: bits/technician-icon.png
 
 flamer:
 	idle:
-		Filename: bits/flamethrowerpod.png
+		Filename: bits/flamer.png
 		Facings: 8
 		Length: 2
 		Tick: 60
 	die:
-		Filename: bits/poddeath.png
+		Filename: bits/pod-death.png
 		Length: 7
 		Tick: 80
 		Offset: 0,-2
 	icon:
-		Filename: bits/units-icons.png
-		Start: 52
+		Filename: bits/flamer-icon.png
 
 broker:
 	idle:
 		Filename: bits/broker.png
 		Facings: 8
 	die:
-		Filename: bits/poddeath.png
+		Filename: bits/pod-death.png
 		Length: 7
 		Tick: 80
 		Offset: 0,-2
 	icon:
-		Filename: bits/units-icons.png
-		Start: 53
+		Filename: bits/broker-icon.png
 
 jetpacker:
 	idle:
@@ -212,28 +205,26 @@ jetpacker:
 		Tick: 50
 		ZOffset: 1024
 	icon:
-		Filename: bits/units-icons.png
-		Start: 54
+		Filename: bits/jetpacker-icon.png
 
 blaster:
 	idle:
-		Filename: bits/pod.png
+		Filename: bits/blaster.png
 		Facings: 8
 		Offset: 0,-3
 	animation:
-		Filename: bits/pod.png
+		Filename: bits/blaster.png
 		Start: 8
 		Facings: 8
 		Tick: 30
 		Offset: 0,-3
 	die:
-		Filename: bits/poddeath.png
+		Filename: bits/pod-death.png
 		Length: 7
 		Tick: 80
 		Offset: 0,-2
 	icon:
-		Filename: bits/units-icons.png
-		Start: 55
+		Filename: bits/blaster-icon.png
 
 shocker:
 	idle:
@@ -246,13 +237,12 @@ shocker:
 		Length: 3
 		Tick: 60
 	die:
-		Filename: bits/poddeath.png
+		Filename: bits/pod-death.png
 		Length: 7
 		Tick: 80
 		Offset: 0,-2
 	icon:
-		Filename: bits/units-icons.png
-		Start: 59
+		Filename: bits/shocker-icon.png
 
 minipod1:
 	idle:
@@ -300,3 +290,15 @@ minipod6:
 		Filename: bits/minipod6.png
 	die:
 		Filename: bits/minipod6-death.png
+
+firefighter:
+	idle:
+		Filename: bits/firefighter.png
+		Facings: 8
+	die:
+		Filename: bits/pod-death.png
+		Length: 7
+		Tick: 80
+		Offset: 0,-2
+	icon:
+		Filename: bits/firefighter-icon.png

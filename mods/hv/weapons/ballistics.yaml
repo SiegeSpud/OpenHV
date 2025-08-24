@@ -7,7 +7,7 @@
 	ReloadDelay: 70
 	Range: 6c0
 	Projectile: Bullet
-		Speed: 682
+		Speed: 1750
 		Image: bullet1
 		Shadow: true
 	Warhead@Smudge: LeaveSmudge
@@ -123,9 +123,10 @@ TurretCannon:
 	ReloadDelay: 25
 	Range: 8c0
 	Projectile: Bullet
-		Speed: 682
+		Speed: 1750
 		Image: bullet3
 		Shadow: false
+		Blockable: false
 	Warhead@Damage: SpreadDamage
 		DamageTypes: Fire
 		Spread: 128

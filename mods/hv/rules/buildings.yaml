@@ -6,7 +6,7 @@ BASE:
 	Selectable:
 		Bounds: 2048, 3072, 0, -512
 	Valued:
-		Cost: 3500
+		Cost: 5000
 	Tooltip:
 		Name: actor-base.name
 	Building:
@@ -168,6 +168,16 @@ BASE:
 		RequiresCondition: !burning
 	Targetable:
 		TargetTypes: Ground, Structure, Defraudable
+	PrimaryBuilding:
+		PrimaryCondition: primary
+		SelectionNotification: PrimaryBuildingSelected
+	WithTextDecoration@PRIMARY:
+		RequiresCondition: primary
+		Position: Top
+		Margin: 0, 5
+		RequiresSelection: true
+		Text: PRIMARY
+		Font: TinyPixel
 
 BASE2:
 	Inherits: BASE
@@ -179,6 +189,66 @@ BASE2:
 	Buildable:
 		Prerequisites: outpost2, ~base.sc
 	-Encyclopedia:
+
+FIREDEPT:
+	Inherits: ^BaseBuilding
+	Inherits@Flame: ^BuildingFlame3
+	Selectable:
+		Bounds: 2048, 3072, 0, -512
+	Valued:
+		Cost: 3500
+	Tooltip:
+		Name: actor-basefiredeparment.name
+	Building:
+		Footprint: xx xx xx
+		Dimensions: 2,3
+		LocalCenterOffset: 0,512,0
+	HitShape:
+		UseTargetableCellsOffsets: true
+		TargetableOffsets: 1024,0,0, -512,-512,0, -512,512,0
+		Type: Rectangle
+			TopLeft: -1024, -2048
+			BottomRight: 1024, 1024
+	Health:
+		HP: 250000
+	Armor:
+		Type: Steel
+	RevealsShroud:
+		Range: 10c0
+		MinRange: 4c0
+		RevealGeneratedShroud: False
+	RevealsShroud@Hacked:
+		Range: 4c0
+	BaseBuilding:
+	Power:
+		Amount: 120
+	ProvidesPrerequisite@BuildingName:
+	Production:
+		Produces: Utility
+	ProductionBar@Utility:
+		ProductionType: Utility
+	RallyPoint:
+		CirclesSequence:
+		IsPlayerPalette: true
+		Palette: green
+		LineWidth: 2
+	Targetable:
+		TargetTypes: Ground, Structure, Defraudable
+	ProvidesRadar:
+	WithProductionDoorOverlay:
+		RequiresCondition: !being-captured && !build-incomplete
+		Sequence: production-door
+	WithProductionOverlay:
+		Sequence: production-inprogress
+		RequiresCondition: !burning
+	ExitsDebugOverlay:
+	Exit:
+		SpawnOffset: -500,-500,0
+		ExitCell: 0,3
+		RequiresCondition: !being-captured && !build-incomplete
+	WithIdleOverlay@Radar:
+		Sequence: idle-radar
+	-Sellable:
 
 OUTPOST:
 	Inherits: ^BaseBuilding
@@ -318,6 +388,7 @@ RADAR:
 		RequiresCondition: !powerdown
 	AirstrikePower:
 		PauseOnCondition: lowpower || disabled
+		RequiresCondition: !build-incomplete && !beam-incomplete
 		Icon: airstrike
 		Cursor: airstrike
 		ChargeInterval: 3750
@@ -344,9 +415,10 @@ RADAR2:
 		Prerequisites: storage, ~structures.sc
 	-AirstrikePower:
 	DropPodsPower:
-		Cursor: droppod
-		PauseOnCondition: disabled || disabled
+		PauseOnCondition: lowpower || disabled
+		RequiresCondition: !build-incomplete && !beam-incomplete
 		Icon: droppods
+		Cursor: droppod
 		Name: actor-radar2.droppodspower-name
 		Description: actor-radar2.droppodspower-description
 		DisplayRadarPing: true
@@ -626,8 +698,7 @@ MINER2:
 		Footprint: ++ ++ xx
 		Dimensions: 2,3
 		RequiresBaseProvider: false
-		TerrainTypes: Clear, Road, Crater, Grass, Grass Pit, Ore, Mountain, Rock, Ice, Snow, Sand, Black Sand, Stone, Tech, Dirt, Blocked
-		AllowPlacementOnResources: true
+		TerrainTypes: Clear, Road, Crater, Grass, Grass Pit, Ore, Mountain, Rock, Ice, Snow, Red Snow, Sand, Black Sand, Stone, Tech, Dirt, Blocked
 	RevealsShroud:
 		Range: 5c0
 		MinRange: 2c0
@@ -641,11 +712,8 @@ MINER2:
 		Palette: green
 		IsPlayerPalette: true
 		RequiresCondition: !build-incomplete && !critical
-	Transforms:
-		PauseOnCondition: build-incomplete || being-captured
-		IntoActor: miner
-		Offset: 0,2
-		Facing: 750
+	CaptureManager:
+		-BeingCapturedCondition: being-captured
 
 STARPORT:
 	Inherits: ^BaseBuilding
@@ -1057,6 +1125,7 @@ ORESMELT:
 		BuildPaletteOrder: 130
 		Description: actor-oresmelt.description
 		Prerequisites: ~structures.sc, techcenter
+		BuildLimit: 10
 	HitShape:
 		Type: Rectangle
 			TopLeft: -512, -512
@@ -1354,7 +1423,8 @@ HOWITZER:
 		Weapon: TurretArtillery
 		LocalOffset: 1500,50,1400
 	AttackOrderPower:
-		PauseOnCondition: disabled
+		PauseOnCondition: lowpower || disabled
+		RequiresCondition: !build-incomplete && !beam-incomplete
 		AttackingCondition: attacking
 		Cursor: attack
 		BlockedCursor: howitzer-blocked
@@ -1500,7 +1570,8 @@ SILO:
 	RevealsShroud@Hacked:
 		Range: 4c0
 	NukePower:
-		PauseOnCondition: disabled
+		PauseOnCondition: lowpower || disabled
+		RequiresCondition: !build-incomplete && !beam-incomplete
 		Cursor: nuke
 		Icon: nuke
 		ChargeInterval: 13500
@@ -1590,10 +1661,11 @@ UPLINK:
 		RequiresCondition: !build-incomplete
 	DetonateWeaponPower:
 		OrderName: Blastem
-		PauseOnCondition: lowpower
+		PauseOnCondition: lowpower || disabled
+		RequiresCondition: !build-incomplete && !beam-incomplete
 		Icon: railgun
 		Cursor: railgun
-		ChargeInterval: 4500
+		ChargeInterval: 6750
 		Name: actor-uplink.railgun-name
 		Description: actor-uplink.railgun-description
 		DisplayTimerRelationships: Ally, Neutral, Enemy
@@ -1609,7 +1681,7 @@ UPLINK:
 		SelectTargetSpeechNotification: SelectTarget
 		SelectTargetTextNotification: notification-select-target
 		IncomingSpeechNotification: OrbitalRailgunFired
-		AirburstAltitude: 40c0
+		AirburstAltitude: 400c0
 		CircleRanges: 3c0, 2c0, 1c0
 		CircleColor: 0000FF
 		CircleWidth: 2
@@ -1740,7 +1812,8 @@ TELEVATOR:
 	MustBeDestroyed:
 		RequiredForShortGame: false
 	TeleportPower:
-		PauseOnCondition: disabled
+		PauseOnCondition: lowpower || disabled
+		RequiresCondition: !build-incomplete && !beam-incomplete
 		Dimensions: 3, 3
 		Footprint: xxx xxx xxx
 		DisplayRadarPing: True
@@ -1758,6 +1831,7 @@ TELEVATOR:
 		BeginChargeTextNotification: notification-televator-charging
 		EndChargeTextNotification: notification-televator-ready
 		LaunchSound: televator.ogg
+		CircleColor: 3131FF
 	WithTeleportGroupOverlay:
 		Image: energyball
 		LaunchSequence: teleport-group-in
@@ -1824,7 +1898,7 @@ HARBOR:
 		Scale: 2
 		Category: Buildings
 	Building:
-		Footprint: xxx x=x ___
+		Footprint: x+x x+x ___
 		Dimensions: 3,3
 		TerrainTypes: Littoral
 	Targetable:
@@ -1971,9 +2045,6 @@ BARRIER:
 		Pieces: 0, 1
 		Range: 1c512, 3c0
 	Demolishable:
-	FireWarheadsOnDeath:
-		Weapon: UnitExplodeLarge
-		EmptyWeapon: UnitExplodeLarge
 	MapEditorData:
 		Categories: Wall
 	RevealsShroud:

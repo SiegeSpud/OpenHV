@@ -318,6 +318,9 @@ actor-base =
     Only one can be built.
    .encyclopedia = This base of operations is able to summon new buildings as well as utility vehicles such as miners or builders. New buildings are only allowed within a base radius. You can also spawn buildings into an allied base radius. To extend the build radius you need to train builders which can deploy into outposts. Protect the base building at all costs. If your base ever gets destroyed, select an outpost and request a new main base for a possible comeback.
 
+actor-basefiredeparment =
+   .name = Fire Department Base
+
 actor-outpost =
    .name = Outpost
    .encyclopedia = This structure cannot be summoned on the main base like the others. It is created by deploying a builder. Thus it can be used to extend the base radius or even create bridge heads far away from the main base. Another important feature is that it is the only building that can build another base, but only in the event of the initial main base getting destroyed.
@@ -380,11 +383,13 @@ actor-oresmelt =
    .name = Ore Smelter
    .encyclopedia = The ore smelter is an economy boosting building for long lasting conflicts. It refines the harvested resource on site, which yields higher profits than raw materials and creates an independent stream of income. However, heating up the ore requires a lot of energy.
    .description = Ore Smelter.
+      Only 10 can be built.
     Processes resources for extra credits.
 
 actor-orepurifier =
    .name = Ore Purifier
    .description = Ore Purifier.
+      Only 10 can be built.
     Processes resources for extra credits.
    .encyclopedia = The ore purifier is an economy boosting building for long lasting conflicts. It purifiers the harvested resource on site, which yields higher profits than raw materials and creates an independent stream of income. However, cleansing the ore however requires a lot of energy.
 
@@ -569,6 +574,46 @@ actor-mpspawn-name = Multiplayer spawn point
 actor-light-name = Invisible Light Source
 actor-camera-name = Area Reveal Camera
 actor-fountain-name = Water Source
+
+label-random-map = Random Map
+
+label-clear-map-generator-option-tile = Tile
+label-clear-map-generator-choice-tile-crater =
+   .label = Crater
+label-clear-map-generator-choice-tile-littoral =
+   .label = Littoral
+label-clear-map-generator-choice-tile-grass =
+   .label = Grass
+label-clear-map-generator-choice-tile-grass-pit =
+   .label = Grass Pit
+label-clear-map-generator-choice-tile-mountain =
+   .label = Mountain
+label-clear-map-generator-choice-tile-ice =
+   .label = Ice
+label-clear-map-generator-choice-tile-lava =
+   .label = Lava
+label-clear-map-generator-choice-tile-sand =
+   .label = Sand
+label-clear-map-generator-choice-tile-red-snow =
+   .label = Red Snow
+label-clear-map-generator-choice-tile-snow =
+   .label = Snow
+label-clear-map-generator-choice-tile-stone =
+   .label = Stone
+label-clear-map-generator-choice-tile-swamp =
+   .label = Swamp
+label-clear-map-generator-choice-tile-tech =
+   .label = Tech
+label-clear-map-generator-choice-tile-pelagic =
+   .label = Pelagic
+label-clear-map-generator-choice-tile-tree-grass =
+   .label = Tree Gras
+label-clear-map-generator-choice-tile-tree-snow =
+   .label = Tree Snow
+label-clear-map-generator-choice-tile-dirt =
+   .label = Dirt
+label-clear-map-generator-choice-tile-black-sand =
+   .label = Black Sand
 
 ## Mothership
 actor-mother2c-name = Mothership
@@ -989,9 +1034,17 @@ actor-merctank =
 
      Availability: Non-trainable
 
-actor-dualmerctank-description = Double barreled tank.
+actor-dualmerctank =
+   .name = Dual Mercenary Tank
+   .generic-name = Tank
+   .description = Double barreled tank.
       Strong vs Vehicles
       Weak vs Pods
+   .encyclopedia = Another variant of mercenary tank that can be only obtained through the drop zone buildings. Like the single barrelled variant its canon cannot rotate.
+
+     {actor-dualmerctank.description}
+
+     Availability: Non-trainable
 
 actor-ecmtank =
    .name = Countermeasure Tank
@@ -1141,6 +1194,17 @@ actor-battleship =
 
 actor-battleship-husk =
    .name = Battleship Husk
+
+actor-watertank =
+   .name = Firefighting Tank
+   .generic-name = Tank
+
+actor-firetruck =
+   .name = Firefighting Truck
+   .generic-name = Truck
+
+actor-firefighter =
+   .name = Firefighter Pod
 
 ## Weapons
 actor-landmine-name = AI Mine

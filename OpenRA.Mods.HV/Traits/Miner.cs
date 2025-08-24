@@ -1,6 +1,6 @@
 #region Copyright & License Information
 /*
- * Copyright 2019-2022 The OpenHV Developers (see CREDITS)
+ * Copyright 2019-2025 The OpenHV Developers (see CREDITS)
  * This file is part of OpenHV, which is free software. It is made
  * available to you under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of
@@ -21,19 +21,19 @@ namespace OpenRA.Mods.HV.Traits
 	public class MinerInfo : TraitInfo
 	{
 		[CursorReference]
-		[Desc("Cursor to display when able to lay a mine.")]
+		[Desc("Cursor to display when able to deploy a tower.")]
 		public readonly string DeployCursor = "deploy";
 
 		[FieldLoader.Require]
 		[Desc("Terrain types that can be targeted for deployment.")]
-		public readonly HashSet<string> TerrainTypes = new();
+		public readonly HashSet<string> TerrainTypes = [];
 
 		[VoiceReference]
-		[Desc("Voice to use when ordered to lay a minefield.")]
+		[Desc("Voice to use when deploying into a tower.")]
 		public readonly string Voice = "Action";
 
 		[Desc("Defines to which players the target lines are shown.")]
-		public readonly Dictionary<string, Color> Colors = new();
+		public readonly Dictionary<string, Color> Colors = [];
 
 		public override object Create(ActorInitializer init) { return new Miner(this, init.Self); }
 	}

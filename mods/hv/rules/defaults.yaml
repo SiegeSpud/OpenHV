@@ -163,8 +163,8 @@
 	Voiced:
 		VoiceSet: GenericVoice3
 	FireWarheadsOnDeath:
-		Weapon: UnitExplodeSmall
-		EmptyWeapon: UnitExplodeSmall
+		Weapon: UnitExplodeMedium
+		EmptyWeapon: UnitExplodeMedium
 	SpawnScrapOnDeath:
 		Actors: scrap1, scrap2, scrap3, scrap4, scrap5
 		TerrainTypes: Clear, Crater, Road, Grass, Grass Pit, Mountain, Snow, Red Snow, Sand, Black Sand, Stone, Tech
@@ -174,8 +174,6 @@
 	AnnounceOnSeen:
 		Notification: EnemyUnitsDetected
 		TextNotification: notification-enemy-units-detected
-	DetectCloaked:
-		Range: 1c0
 	Passenger:
 		CargoType: Vehicle
 		Weight: 5
@@ -204,6 +202,7 @@
 		DeathSequencePalette: green
 		FallbackSequence: die
 	Crushable:
+		RequiresCondition: !shield
 		CrushClasses: Pods
 		WarnProbability: 15
 	RevealsShroud:
@@ -212,8 +211,6 @@
 		RevealGeneratedShroud: False
 	RevealsShroud@Hacked:
 		Range: 2c0
-	DetectCloaked:
-		Range: 1c0
 	-Repairable:
 	RepairableNear:
 		RepairActors: module, module2
@@ -231,6 +228,9 @@
 		Condition: concealed
 	Cloak@Foliage:
 		RequiresCondition: concealed
+	FireWarheadsOnDeath:
+		Weapon: UnitExplodeSmall
+		EmptyWeapon: UnitExplodeSmall
 
 ^Scrap:
 	Interactable:
@@ -286,6 +286,7 @@
 		InitialFacing: 768
 		Voice: Move
 		TakeOffOnResupply: true
+		LandAltitude: 0c64
 	Targetable@Ground:
 		RequiresCondition: !airborne
 		TargetTypes: Ground, Vehicle
@@ -325,12 +326,13 @@
 		Weapon: PilotSpawn
 		EmptyWeapon: PilotSpawn
 		RequiresCondition: spawn-pilot && !dont-spawn-pilot
+	FireWarheadsOnDeath:
+		Weapon: UnitExplodeMedium
+		EmptyWeapon: UnitExplodeMedium
 
 ^PlaneHusk:
 	Inherits@Husk: ^Husk
 	Inherits@Sprite: ^SpriteActor
-	Targetable:
-		TargetTypes: Air, Husk, NoAutoTarget
 	WithShadow:
 		Offset: 43, 128, 0
 		ZOffset: -129
@@ -358,6 +360,9 @@
 	Aircraft:
 		IdleBehavior: None
 		Repulsable: False
+	FireWarheadsOnDeath:
+		Weapon: UnitExplodeSmall
+		EmptyWeapon: UnitExplodeSmall
 
 ^CargoPlane:
 	Inherits@Exists: ^ExistsInWorld
@@ -446,6 +451,10 @@
 		CanSlide: True
 	Hovers@Cruising:
 		RequiresCondition: cruising
+		BobDistance: -64
+		InitialHeight: 64
+		FallTicks: 8
+		RiseTicks: 8
 	BodyOrientation:
 
 ^1x1Shape:
@@ -961,8 +970,8 @@
 	ProximityCaptor:
 		Types: Ship
 	FireWarheadsOnDeath:
-		Weapon: UnitExplodeSmall
-		EmptyWeapon: UnitExplodeSmall
+		Weapon: UnitExplodeMedium
+		EmptyWeapon: UnitExplodeMedium
 	Guard:
 		Voice: Guard
 	Guardable:
@@ -975,18 +984,14 @@
 		VoiceSet: ShipVoice
 	WithFacingSpriteBody:
 	HitShape:
-	RepairableNear:
+	Repairable:
 		RepairActors: harbor, harbor2
-		CloseEnough: 2c0
 	LeavesTrails:
 		Image: watertrail
 		MovingInterval: 4
 		StartDelay: 4
 		Type: CenterPosition
 		TerrainTypes: Littoral, Pelagic, Oceanic, Rapids
-	DetectCloaked:
-		DetectionTypes: Underwater
-		Range: 1c0
 
 ^Submarine:
 	Inherits: ^Ship
