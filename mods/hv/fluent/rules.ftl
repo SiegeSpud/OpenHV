@@ -85,6 +85,8 @@ resource-iron = Base Metal Deposit
 ## Player
 bot-rogue-ai =
    .name = Rogue AI
+bot-poker-ai =
+   .name = Poker AI
 
 ## Notifications
 notification-game-loaded = Game loaded.
